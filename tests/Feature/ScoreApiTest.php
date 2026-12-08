@@ -70,6 +70,7 @@ class ScoreApiTest extends TestCase
             'amount' => '100',
             'currency' => 'usd',
             'methodDetails' => [
+                'livemode' => false,
                 'networkId' => self::STRIPE_NETWORK_ID,
                 'paymentMethodTypes' => ['card'],
             ],
@@ -82,6 +83,7 @@ class ScoreApiTest extends TestCase
         $this->assertSame(42431, $tempoRequest['methodDetails']['chainId']);
         $this->assertSame(['pull'], $tempoRequest['methodDetails']['supportedModes']);
         $this->assertMatchesRegularExpression('/^0x[0-9a-f]{64}$/', $tempoRequest['methodDetails']['memo']);
+        $this->assertArrayNotHasKey('livemode', $tempoRequest['methodDetails']);
 
         foreach ($challenges as $challenge) {
             $opaque = $this->decodeParameter($challenge, 'opaque');
