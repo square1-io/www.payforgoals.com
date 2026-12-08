@@ -249,6 +249,7 @@ return [
             'verifier' => StripeVerifier::class,
             'secret_key' => env('STRIPE_SECRET_KEY'),   // sk_test_... / sk_live_..., needed to SETTLE. The gate warns if unset; the 402 still mints.
             'network_id' => env('STRIPE_NETWORK_ID'),    // profile_..., advertised in the 402 so a wallet can scope an SPT to you. REQUIRED: the gate refuses to mint a stripe 402 without it.
+            'livemode' => env('STRIPE_LIVEMODE', false),  // This demo uses a test Business Network Profile. Set true if using a live profile.
             'api_version' => env('STRIPE_API_VERSION', '2026-05-27.preview'),
             'payment_method_types' => ['card'],
 

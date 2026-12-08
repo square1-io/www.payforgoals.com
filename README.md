@@ -177,6 +177,7 @@ The suite needs the `bcmath` and `gmp` extensions (`square1/laravel-mpp` uses th
 | Stripe rail | | |
 | `STRIPE_SECRET_KEY` | for Stripe settlement | Stripe test secret (`sk_test_…`) used to settle the SPT inline. |
 | `STRIPE_NETWORK_ID` | to offer Stripe | Stripe Network/Profile ID (`profile_…`), advertised in the challenge so a wallet can scope an SPT to this seller. |
+| `STRIPE_LIVEMODE` | no | `false` by default for this test-mode demo. Advertised in Stripe challenges so wallets can reject live/test mismatches before creating an SPT. Set `true` when using a live Business Network Profile. |
 
 The Tempo rail needs no server key: the client signs the pathUSD transfer and pays its own gas; the server only broadcasts and confirms it via RPC. The Stripe rail needs `STRIPE_SECRET_KEY` only to settle the PaymentIntent (no webhook secret; settlement is inline).
 
